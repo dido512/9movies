@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>7Movies — CloudStream Extension</title>
+<link rel="icon" href="https://7movies.mn/7-icon.png" />
+<style>
+  :root{
+    --bg:#07080c; --card:#11131a; --line:#20232e; --txt:#e8eaf2; --mut:#8d93a6;
+    --acc:#ff3b57; --acc2:#ff8a3d; --ok:#2fd07a;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:
+      radial-gradient(900px 420px at 80% -10%, rgba(255,59,87,.20), transparent 60%),
+      radial-gradient(700px 380px at 10% 0%, rgba(255,138,61,.13), transparent 60%),
+      var(--bg);
+    color:var(--txt); font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+    min-height:100vh; padding:34px 18px 60px;
+  }
+  .wrap{max-width:820px;margin:0 auto}
+  header{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .logo{
+    width:56px;height:56px;border-radius:16px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--acc),var(--acc2));
+    display:grid;place-items:center;font-weight:800;font-size:24px;color:#fff;
+    box-shadow:0 10px 30px rgba(255,59,87,.35)
+  }
+  h1{font-size:26px;margin:0 0 4px}
+  .sub{color:var(--mut);font-size:14px;margin:0}
+  .card{
+    background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+    border:1px solid var(--line); border-radius:18px; padding:20px; margin:16px 0;
+  }
+  h2{font-size:17px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+  .badge{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(47,208,122,.14);color:var(--ok);border:1px solid rgba(47,208,122,.3)}
+  .urlbox{
+    display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+    background:#0b0d13;border:1px solid var(--line);border-radius:12px;padding:10px 12px;
+  }
+  .urlbox code{
+    flex:1 1 260px;font-size:13px;color:#ffd9a8;word-break:break-all;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;direction:ltr;text-align:left
+  }
+  button,a.btn{
+    cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600;
+    background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;text-decoration:none;
+    display:inline-block;transition:.15s transform,.15s filter
+  }
+  button:hover,a.btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
+  ol{margin:0;padding-inline-start:20px;line-height:2;color:#cfd3e1;font-size:14.5px}
+  ol b{color:#fff}
+  .muted{color:var(--mut);font-size:13px;line-height:1.9}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .tag{font-size:12px;color:#cfd3e1;border:1px solid var(--line);background:#12141c;border-radius:999px;padding:4px 10px}
+  .foot{color:#666c7e;font-size:12px;text-align:center;margin-top:26px}
+  .toast{
+    position:fixed;inset-inline:0;bottom:26px;margin:auto;width:max-content;max-width:90%;
+    background:#16221a;border:1px solid rgba(47,208,122,.4);color:#bff3d5;
+    padding:10px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s
+  }
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="https://7movies.mn/7-icon.png" alt="7Movies" onerror="this.style.display='none'" />
+    <div>
+      <h1>7Movies Extension</h1>
+      <p class="sub">إضافة CloudStream لمشاهدة أفلام ومسلسلات 7movies.mn بجودة عالية</p>
+    </div>
+  </header>
+
+  <div class="card">
+    <h2>رابط المستودع <span class="badge">جاهز</span></h2>
+    <div class="urlbox">
+      <code id="repoUrl">https://7movies-ext-4k7d.web.zaka.live/repo.json</code>
+      <button onclick="copyRepo()">نسخ الرابط</button>
+    </div>
+    <p class="muted">افتح CloudStream ← الإعدادات ← الإضافات (Extensions) ← إضافة مستودع ← الصق الرابط ← تثبيت <b>7Movies</b>.</p>
+  </div>
+
+  <div class="card">
+    <h2>خطوات التثبيت</h2>
+    <ol>
+      <li>افتح تطبيق <b>CloudStream</b> (النسخة الرسمية).</li>
+      <li>اذهب إلى <b>Settings ← Extensions</b>.</li>
+      <li>اضغط <b>Add repository</b> والصق رابط المستودع بالأعلى.</li>
+      <li>ثبّت إضافة <b>7Movies</b> من القائمة، ثم ستجدها في الصفحة الرئيسية.</li>
+      <li>اختر أي فيلم أو مسلسل، واختار سرعة/جودة، وشغّل المشاهدة.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>تثبيت مباشر (بدون مستودع)</h2>
+    <p class="muted">حمّل ملف الإضافة وثبّته يدوياً من داخل CloudStream: <b>Settings ← Extensions ← Install from file</b>.</p>
+    <p style="margin-top:14px"><a class="btn" href="SevenMovies.cs3" download>تحميل 7Movies.cs3</a></p>
+    <div class="tags">
+      <span class="tag">أفلام</span>
+      <span class="tag">مسلسلات</span>
+      <span class="tag">بحث بالعربي والإنجليزي</span>
+      <span class="tag">جودات 480p – 4K</span>
+      <span class="tag">ترجمات مدمجة</span>
+    </div>
+  </div>
+
+  <p class="foot">7Movies plugin · built with CloudStream plugin SDK</p>
+</div>
+
+<div class="toast" id="toast">تم نسخ الرابط ✓</div>
+<script>
+function copyRepo(){
+  const t = document.getElementById('repoUrl').innerText.trim();
+  const done = () => {
+    const el = document.getElementById('toast');
+    el.classList.add('show');
+    setTimeout(()=>el.classList.remove('show'), 1600);
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(t).then(done).catch(fallback);
+  } else fallback();
+  function fallback(){
+    const ta = document.createElement('textarea');
+    ta.value = t; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta); done();
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "7Movies Repository",
+  "description": "CloudStream extension repository for 7movies.mn",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://7movies-ext-4k7d.web.zaka.live/plugins.json"
+  ]
+}

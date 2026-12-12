@@ -1,0 +1,23 @@
+[
+  {
+    "name": "7Movies",
+    "internalName": "SevenMovies",
+    "description": "أفلام ومسلسلات HD من 7movies.mn — Movies & TV series from 7movies.mn",
+    "authors": [
+      "Zaka"
+    ],
+    "status": 1,
+    "version": 1,
+    "apiVersion": 1,
+    "tvTypes": [
+      "Movie",
+      "TvSeries"
+    ],
+    "language": "en",
+    "iconUrl": "https://7movies.mn/7-icon.png",
+    "repositoryUrl": "https://7movies-ext-4k7d.web.zaka.live/repo.json",
+    "url": "https://7movies-ext-4k7d.web.zaka.live/SevenMovies.cs3",
+    "fileSize": 21551,
+    "fileHash": "sha256-422dd59c6e79d207205938d842be627c3b11078090b0d9eb6d069ddc627b457f"
+  }
+]
